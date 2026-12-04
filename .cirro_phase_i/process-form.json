@@ -10,7 +10,7 @@
             "ssnv_skew": {
                 "title": "SSNV skew",
                 "type": "number",
-                "default": "0.99"
+                "default": 0.99
             }
         }
     },
