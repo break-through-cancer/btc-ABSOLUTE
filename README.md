@@ -29,29 +29,43 @@ sample_2,*.capseg.txt,*.indel,*.snp,0.00,0.00,phase_1_outdir*.PP-modes.data.RDat
 # Additional Documentation
 [ABSOLUTE Review Guide](https://docs.google.com/document/d/1vRH3NMc4YWmcXlvjzyM-vzqVt4uYZSSaEu-8amqe9wk)
 
-# ABSOLUTE Cirro Use Instructions 
-To run ABSOLUTE, you need ICONICC outputs, specifically the processed_counts and seg.txt files. Moreover, in your ICONICC dataset there needs to be a samplesheet to link the files to the sample that is affiliated with it. 
 
-The samplesheet for the ICONICC dataset needs to be structured as follows: 
+# ABSOLUTE Cirro Use Instructions
 
-```
-sample,file
-DFCI3-S2-L1,GBM1.DFCI3.S2.L1.seg.txt
-DFCI3-S2-L1,GBM1.DFCI3.S2.L1_processed_counts.txt
-```
+Each ABSOLUTE pipeline in Cirro has a samplesheet table on the run form. Cirro writes the samplesheet CSV at launch. Add one row per sample and use the file pickers to select each file from any dataset in the project. The sample name must be identical across all files for the same sample.
 
-The sample name should also match up with the sample name of the data used to generate the .maf file from Funcotator or a similar component. This consistency in sample naming will help downstream components to connect files coordinating to the same sample. 
+## ABSOLUTE Preprocess
 
-The inputs to ABSOLUTE Preprocess are a maf file and ICONICC processed_counts and seg.txt files
+Inputs are a MAF file from Funcotator or a similar component, plus the ICONICC `seg.txt` and `processed_counts` files.
 
-The inputs to ABSOLUTE part 1 should be the output of ABSOLUTE Preprocess
+| Column | File |
+|---|---|
+| `sample` | Sample name |
+| `maf` | `*.maf` |
+| `segfile` | `*.seg.txt` |
+| `processed_counts` | `*_processed_counts.txt` |
 
-After running ABSOLUTE part 1, update the sample's purity and ploidy by navigating to Cirro Projects -> Samples -> clicking on the right sample name and updating the purity and ploidy fields
-<img width="1793" height="192" alt="Screenshot 2026-07-27 at 3 29 05 PM" src="https://github.com/user-attachments/assets/3cb95c9f-1042-4ba1-b49a-6aaa1ccc8a0a" />
+## ABSOLUTE Part 1
 
+Inputs are the outputs of ABSOLUTE Preprocess.
 
-The inputs to ABSOLUTE part 2 should be the output of both ABSOLUTE Preprocess and ABSOLUTE part 1, as well as making sure you have updated the purity/ploidy for the sample
+| Column | File |
+|---|---|
+| `sample` | Sample name |
+| `seg_path` | `*.capseg.txt` |
+| `indel_path` | `*.indel` |
+| `snp_path` | `*.snp` |
 
-When using the Cirro pipeline, you can choose datasets that contain the input files and, if the setup is correct, the samples that can be analyzed should appear.
+## ABSOLUTE Part 2
 
+Inputs are the outputs of ABSOLUTE Preprocess and ABSOLUTE Part 1. After reviewing the Part 1 solutions, enter the selected purity and ploidy for each sample directly in the samplesheet table.
 
+| Column | Value |
+|---|---|
+| `sample` | Sample name |
+| `seg_path` | `*.capseg.txt` |
+| `indel_path` | `*.indel` |
+| `snp_path` | `*.snp` |
+| `purity` | Selected purity, from 0 to 1 |
+| `ploidy` | Selected ploidy, greater than 0 |
+| `rdata_path` | `*.PP-modes.data.RData` from Part 1 |

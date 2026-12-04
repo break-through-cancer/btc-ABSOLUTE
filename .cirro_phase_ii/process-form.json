@@ -2,12 +2,73 @@
     "form": {
         "type": "object",
         "properties": {
+            "samplesheet": {
+                "type": "string",
+                "title": "Samplesheet",
+                "schema": "samplesheet"
+            },
             "ssnv_skew": {
                 "title": "SSNV skew",
                 "type": "number",
-                "default": "0.99"
+                "default": 0.99
             }
         }
     },
-    "ui": {}
+    "ui": {},
+    "structuredInputs": {
+        "samplesheet": {
+            "fileFormat": "CSV",
+            "schema": {
+                "title": "Samplesheet",
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "sample": {
+                            "type": "string",
+                            "pattern": "^\\S+$"
+                        },
+                        "seg_path": {
+                            "type": "string",
+                            "format": "file-path",
+                            "pattern": "\\.capseg\\.txt$"
+                        },
+                        "indel_path": {
+                            "type": "string",
+                            "format": "file-path",
+                            "pattern": "\\.indel$"
+                        },
+                        "snp_path": {
+                            "type": "string",
+                            "format": "file-path",
+                            "pattern": "\\.snp$"
+                        },
+                        "purity": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                        },
+                        "ploidy": {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                        },
+                        "rdata_path": {
+                            "type": "string",
+                            "format": "file-path",
+                            "pattern": "\\.PP-modes\\.data\\.RData$"
+                        }
+                    },
+                    "required": [
+                        "sample",
+                        "seg_path",
+                        "indel_path",
+                        "snp_path",
+                        "purity",
+                        "ploidy",
+                        "rdata_path"
+                    ]
+                }
+            }
+        }
+    }
 }
