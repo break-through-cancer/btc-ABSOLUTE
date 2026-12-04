@@ -1,5 +1,6 @@
 {
     "phase": "2",
-    "outdir": "$.params.dataset.s3|/data/",
-    "ssnv_skew": "$.dataset.params.ssnv_skew"
+    "outdir": "$.dataset.dataPath",
+    "ssnv_skew": "$.dataset.params.ssnv_skew",
+    "samplesheet": "$.structuredInputs.samplesheet.path"
 }

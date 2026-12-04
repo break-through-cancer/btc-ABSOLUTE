@@ -2,6 +2,11 @@
     "form": {
         "type": "object",
         "properties": {
+            "samplesheet": {
+                "type": "string",
+                "title": "Samplesheet",
+                "schema": "samplesheet"
+            },
             "ssnv_skew": {
                 "title": "SSNV skew",
                 "type": "number",
@@ -9,5 +14,44 @@
             }
         }
     },
-    "ui": {}
+    "ui": {},
+    "structuredInputs": {
+        "samplesheet": {
+            "fileFormat": "CSV",
+            "schema": {
+                "title": "Samplesheet",
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "sample": {
+                            "type": "string",
+                            "pattern": "^\\S+$"
+                        },
+                        "seg_path": {
+                            "type": "string",
+                            "format": "file-path",
+                            "pattern": "\\.capseg\\.txt$"
+                        },
+                        "indel_path": {
+                            "type": "string",
+                            "format": "file-path",
+                            "pattern": "\\.indel$"
+                        },
+                        "snp_path": {
+                            "type": "string",
+                            "format": "file-path",
+                            "pattern": "\\.snp$"
+                        }
+                    },
+                    "required": [
+                        "sample",
+                        "seg_path",
+                        "indel_path",
+                        "snp_path"
+                    ]
+                }
+            }
+        }
+    }
 }

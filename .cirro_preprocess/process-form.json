@@ -1,4 +1,51 @@
 {
-    "form": {},
-    "ui": {}
+    "form": {
+        "properties": {
+            "samplesheet": {
+                "type": "string",
+                "title": "Samplesheet",
+                "schema": "samplesheet"
+            }
+        }
+    },
+    "ui": {},
+    "structuredInputs": {
+        "samplesheet": {
+            "fileFormat": "CSV",
+            "schema": {
+                "title": "Samplesheet",
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "sample": {
+                            "type": "string",
+                            "pattern": "^\\S+$"
+                        },
+                        "maf": {
+                            "type": "string",
+                            "format": "file-path",
+                            "pattern": "\\.maf$"
+                        },
+                        "segfile": {
+                            "type": "string",
+                            "format": "file-path",
+                            "pattern": "\\.seg\\.txt$"
+                        },
+                        "processed_counts": {
+                            "type": "string",
+                            "format": "file-path",
+                            "pattern": "_processed_counts\\.txt$"
+                        }
+                    },
+                    "required": [
+                        "sample",
+                        "maf",
+                        "segfile",
+                        "processed_counts"
+                    ]
+                }
+            }
+        }
+    }
 }
